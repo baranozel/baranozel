@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: notch / home indicator altına çizim için; safe-area CSS'te ele alınır -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffd3e8" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Jelly Drop</title>
+    <!-- Yuvarlak, tatlı yazı tipi (çevrimdışıysa sistem yuvarlak fontuna düşer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/jelly-drop/assets/index-DUptBQ_t.js"></script>
+    <link rel="stylesheet" crossorigin href="/jelly-drop/assets/index-CxPfgQcw.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <canvas id="game"></canvas>
+        <!-- Duraklat / oyun bitti / yardım açıkken tüm ekranı (letterbox dahil) soluklaştırır -->
+        <div id="veil"></div>
+
+        <!-- Arayüz: 540x1040 dünya koordinatında, canvas ile aynı ölçekte -->
+        <div id="ui">
+          <!-- HUD -->
+          <header id="hud" class="hidden">
+            <div class="card score"><span class="lbl" data-i18n="score">SKOR</span><span class="val" id="score">0</span></div>
+            <div class="card best"><span class="lbl" data-i18n="best">★ EN İYİ</span><span class="val" id="best">0</span></div>
+            <div class="card next"><span class="lbl" data-i18n="next">SIRADAKİ</span><canvas id="next" width="96" height="96"></canvas></div>
+            <button id="btnPause" class="round-btn" data-i18n-aria="pause" aria-label="Duraklat"><i></i><i></i></button>
+          </header>
+
+          <!-- Ana menü -->
+          <section id="menu" class="screen menu show">
+            <h1 class="logo" aria-label="Jelly Drop">
+              <div class="row" id="logo1"></div>
+              <div class="row" id="logo2"></div>
+            </h1>
+            <div class="menu-stack">
+              <div class="chip"><span data-i18n="bestChip">★ En İyi</span> <b id="menuBest">0</b></div>
+              <button id="btnPlay" class="btn big" data-i18n="play">Oyna</button>
+              <div class="menu-row">
+                <button id="btnHow" class="round-btn sm lav" data-i18n-aria="howBtn" aria-label="Nasıl oynanır">?</button>
+                <button id="btnSound" class="round-btn sm mint" data-i18n-aria="soundBtn" aria-label="Ses">🔊</button>
+                <button id="btnLang" class="round-btn sm pink" data-i18n-aria="langBtn" aria-label="Dil">TR</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Duraklat -->
+          <section id="pause" class="screen scrim">
+            <div class="panel">
+              <canvas id="mascotPause" class="mascot"></canvas>
+              <h2 data-i18n="paused">Duraklatıldı</h2>
+              <button id="btnResume" class="btn" data-i18n="resume">Devam Et</button>
+              <button id="btnRestartP" class="btn lav" data-i18n="restart">Yeniden Başla</button>
+              <button id="btnMenuP" class="btn mint" data-i18n="menu">Ana Menü</button>
+            </div>
+          </section>
+
+          <!-- Oyun bitti -->
+          <section id="over" class="screen scrim">
+            <div class="panel">
+              <canvas id="mascotOver" class="mascot"></canvas>
+              <h2 data-i18n="gameOver">Oyun Bitti!</h2>
+              <div class="badge" id="newBest" data-i18n="newRecord">🎉 Yeni Rekor!</div>
+              <div class="result">
+                <div><span class="lbl" data-i18n="score">SKOR</span><b id="overScore">0</b></div>
+                <div><span class="lbl" data-i18n="best">★ EN İYİ</span><b id="overBest">0</b></div>
+              </div>
+              <button id="btnAgain" class="btn" data-i18n="playAgain">Tekrar Oyna</button>
+              <button id="btnMenuO" class="btn mint" data-i18n="menu">Ana Menü</button>
+            </div>
+          </section>
+
+          <!-- Nasıl oynanır -->
+          <section id="how" class="screen scrim top">
+            <div class="panel">
+              <h2 data-i18n="howTitle">Nasıl Oynanır?</h2>
+              <ol class="how">
+                <li><span>1</span><p data-i18n-html="how1">Ekrana dokun, sağa sola sürükle, bırak: jelly aşağı düşer.</p></li>
+                <li><span>2</span><p data-i18n-html="how2">Aynı iki jelly birleşir ve bir üst boya geçer. Alttaki şeritte sırayı görebilirsin!</p></li>
+                <li><span>3</span><p data-i18n-html="how3">Art arda birleşmeler <b>kombo</b> puanı kazandırır.</p></li>
+                <li><span>4</span><p data-i18n-html="how4">Jelly'ler kırmızı çizginin üstünde kalırsa oyun biter.</p></li>
+              </ol>
+              <button id="btnHowOk" class="btn lav" data-i18n="gotIt">Anladım</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
