@@ -1,0 +1,10 @@
+{
+  "appId": "com.jellydrop.game",
+  "appName": "Jelly Drop",
+  "webDir": "dist",
+  "backgroundColor": "#ffd3e8",
+  "android": {
+    "backgroundColor": "#ffd3e8",
+    "allowMixedContent": false
+  }
+}
