@@ -21,9 +21,9 @@ export const projects = [
     url: 'https://baranozel.com/nova-fitness',
   },
   {
-    id: 'proje-04',
-    title: '[PROJE 04]',
-    category: '[KATEGORİ]',
-    url: 'PASTE_PROJECT_URL_HERE',
+    id: 'jelly-drop',
+    title: 'JELLY DROP',
+    category: 'WEB GAME',
+    url: 'https://baranozel.com/jelly-drop',
   },
 ];
