@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/jelly-drop",
+      "destination": "/jelly-drop/dist/index.html"
+    },
+    {
+      "source": "/jelly-drop/",
+      "destination": "/jelly-drop/dist/index.html"
+    },
+    {
+      "source": "/jelly-drop/:path*",
+      "destination": "/jelly-drop/dist/:path*"
+    }
+  ]
+}
