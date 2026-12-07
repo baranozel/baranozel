@@ -1,0 +1,13 @@
+{
+  "name": "baranozel",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "set-password": "node server/set-password.js"
+  },
+  "dependencies": {}
+}

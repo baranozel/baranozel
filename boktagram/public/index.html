@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0a">
+  <title>BAKI BARAN ÖZEL</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="page">
+    <header class="profile">
+      <img class="profile__photo" id="photo" alt="" width="150" height="150">
+      <div class="profile__top">
+        <h1 id="name"></h1>
+        <a class="button" href="/admin">+ PAYLAŞ</a>
+      </div>
+      <div class="profile__info">
+        <p class="muted" id="handle"></p>
+        <p class="profile__bio" id="bio"></p>
+        <p class="profile__count"><b id="count">0</b> posts</p>
+      </div>
+    </header>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-label="Post">
+    <button class="viewer__close" id="close" type="button" aria-label="Close">✕</button>
+    <article class="post" id="post">
+      <header class="post__head">
+        <img id="postPhoto" alt="" width="32" height="32">
+        <b id="postUser"></b>
+        <span class="muted" id="postNumber" aria-live="polite"></span>
+      </header>
+      <div class="post__media"><img id="postImage" alt="" draggable="false" decoding="async"></div>
+      <div class="post__text">
+        <p class="post__caption" id="caption" dir="auto"></p>
+        <time class="muted" id="date"></time>
+      </div>
+      <nav class="post__nav">
+        <button type="button" id="prev">← PREV</button>
+        <button type="button" id="delete" hidden>DELETE</button>
+        <button type="button" id="next">NEXT →</button>
+      </nav>
+    </article>
+  </dialog>
+
+  <script src="/script.js"></script>
+</body>
+</html>

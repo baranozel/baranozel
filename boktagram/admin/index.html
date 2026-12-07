@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ADMIN</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="/">← PROFILE</a>
+      <button type="button" id="logout" hidden>LOG OUT</button>
+    </nav>
+
+    <p id="status" role="status"></p>
+
+    <form id="login" hidden>
+      <h1>ADMIN</h1>
+      <label for="password">PASSWORD</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button>ENTER</button>
+    </form>
+
+    <div id="panel" hidden>
+      <form id="profileForm">
+        <h1>EDIT PROFILE</h1>
+        <img id="avatar" alt="Profile photo">
+        <label class="file">CHANGE PHOTO<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label for="bio">BIO</label>
+        <textarea id="bio" rows="3" maxlength="300"></textarea>
+        <button id="saveProfile">SAVE PROFILE</button>
+      </form>
+
+      <form id="create">
+        <h1>NEW POST</h1>
+        <label class="file">SELECT IMAGE<input id="image" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+        <img id="preview" alt="Preview of the selected image" hidden>
+        <label for="caption">CAPTION</label>
+        <textarea id="caption" rows="4" maxlength="2200"></textarea>
+        <button id="publish">PUBLISH</button>
+      </form>
+      <h2>EXISTING POSTS</h2>
+      <ul id="posts"></ul>
+    </div>
+  </main>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
