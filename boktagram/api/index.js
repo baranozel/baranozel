@@ -25,6 +25,7 @@ if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
 const session = sessions(ADMIN_PASSWORD_HASH, SECURE_COOKIE === "1");
 const MAX_UPLOAD = 25 * 1024 * 1024;
 const MAX_CAPTION = 2200;
+const MAX_TEXT = 500;
 const BUCKET = "posts";
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -219,6 +220,25 @@ async function removePost(id) {
   return rows[0] || null;
 }
 
+// Plain text posts (table: public.texts, see texts.sql)
+async function texts(route, options) {
+  try {
+    return await supabase(`/rest/v1/texts${route}`, options);
+  } catch (error) {
+    console.error(error);
+    throw new HttpError(500, "Texts table not reachable. Run texts.sql in Supabase.");
+  }
+}
+
+function cleanText(value) {
+  const body = String(value ?? "").replace(/\r\n/g, "\n").trim();
+  if (!body) throw new HttpError(400, "Write something first.");
+  if (body.length > MAX_TEXT) throw new HttpError(400, `Maximum ${MAX_TEXT} characters.`);
+  return body;
+}
+
+const returning = { "Content-Type": "application/json", Prefer: "return=representation" };
+
 async function removeStorageFiles(urls) {
   const paths = urls
     .filter(Boolean)
@@ -253,6 +273,10 @@ async function api(req, res) {
 
   if (method === "GET" && pathname === "/api/posts") {
     return json(res, 200, await listPosts());
+  }
+
+  if (method === "GET" && pathname === "/api/texts") {
+    return json(res, 200, await texts("?select=*&order=created_at.desc,id.desc"));
   }
 
   if (method === "GET" && pathname === "/api/me") {
@@ -350,6 +374,30 @@ async function api(req, res) {
       await removeStorageFiles(paths.map(storagePathUrl)).catch(() => {});
       throw error;
     }
+  }
+
+  // everything below requireAdmin() is admin only
+  if (method === "POST" && pathname === "/api/texts") {
+    const { body } = await readJson(req);
+    const [row] = await texts("", {
+      method: "POST",
+      headers: returning,
+      body: JSON.stringify({ body: cleanText(body) }),
+    });
+    return json(res, 201, row);
+  }
+
+  const textMatch = /^\/api\/texts\/(\d+)$/.exec(pathname);
+
+  if (textMatch && (method === "PATCH" || method === "DELETE")) {
+    const options = { method, headers: returning };
+    if (method === "PATCH") {
+      const { body } = await readJson(req);
+      options.body = JSON.stringify({ body: cleanText(body), updated_at: new Date().toISOString() });
+    }
+    const [row] = await texts(`?id=eq.${Number(textMatch[1])}`, options);
+    if (!row) throw new HttpError(404, "Text not found.");
+    return json(res, 200, row);
   }
 
   const match = /^\/api\/posts\/(\d+)$/.exec(pathname);

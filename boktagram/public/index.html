@@ -16,16 +16,38 @@
       <img class="profile__photo" id="photo" alt="" width="150" height="150">
       <div class="profile__top">
         <h1 id="name"></h1>
-        <a class="button" href="/admin">+ PAYLAŞ</a>
+        <div class="profile__actions">
+          <a class="button button--primary" href="/admin">+ PAYLAŞ</a>
+        </div>
       </div>
       <div class="profile__info">
         <p class="muted" id="handle"></p>
         <p class="profile__bio" id="bio"></p>
-        <p class="profile__count"><b id="count">0</b> posts</p>
+        <p class="profile__count"><b id="count">0</b> <span class="muted">posts</span> &nbsp; <b id="textCount">0</b> <span class="muted">texts</span></p>
       </div>
     </header>
-    <ul class="grid" id="grid"></ul>
-    <p class="empty" id="empty" hidden></p>
+    <div class="tabs" role="tablist" aria-label="Content">
+      <button type="button" role="tab" id="tab-posts" aria-controls="view-posts" aria-selected="true" aria-label="Posts" title="Posts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+      </button>
+      <button type="button" role="tab" id="tab-texts" aria-controls="view-texts" aria-selected="false" tabindex="-1" aria-label="Texts" title="Texts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></svg>
+      </button>
+    </div>
+    <section role="tabpanel" id="view-posts" aria-labelledby="tab-posts">
+    <ul class="grid" id="grid">
+      <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+      <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+    </ul>
+    <div class="empty" id="empty" hidden>
+      <p id="emptyText"></p>
+      <button class="button" type="button" id="reload" hidden>RETRY</button>
+    </div>
+    </section>
+    <section role="tabpanel" id="view-texts" aria-labelledby="tab-texts" hidden>
+      <ul class="feed" id="feed"></ul>
+      <p class="empty" id="feedEmpty" hidden></p>
+    </section>
   </main>
 
   <dialog class="viewer" id="viewer" aria-label="Post">
@@ -36,17 +58,26 @@
         <b id="postUser"></b>
         <span class="muted" id="postNumber" aria-live="polite"></span>
       </header>
-      <div class="post__media"><img id="postImage" alt="" draggable="false" decoding="async"></div>
+      <div class="post__media" id="media"><img id="postImage" alt="" draggable="false" decoding="async"></div>
       <div class="post__text">
         <p class="post__caption" id="caption" dir="auto"></p>
         <time class="muted" id="date"></time>
       </div>
       <nav class="post__nav">
         <button type="button" id="prev">← PREV</button>
-        <button type="button" id="delete" hidden>DELETE</button>
+        <button type="button" id="delete" class="danger" hidden>DELETE</button>
         <button type="button" id="next">NEXT →</button>
       </nav>
     </article>
+  </dialog>
+
+  <dialog class="modal" id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">DELETE POST?</h2>
+    <p class="muted" id="confirmText" role="status">This cannot be undone.</p>
+    <div class="modal__actions">
+      <button class="button" type="button" id="confirmCancel" autofocus>CANCEL</button>
+      <button class="button button--danger" type="button" id="confirmOk">DELETE</button>
+    </div>
   </dialog>
 
   <script src="/script.js"></script>
